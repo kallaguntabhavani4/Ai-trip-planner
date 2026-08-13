@@ -1,0 +1,101 @@
+/* src/index.css */
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #070913;
+  --card-dark: #0f1526;
+  --card-border: rgba(245, 158, 11, 0.2);
+  --gold-accent: #f59e0b;
+  --gold-glow: rgba(245, 158, 11, 0.15);
+  --emerald-accent: #10b981;
+  --rose-accent: #f43f5e;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-dark);
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+/* Boarding Pass Ticket Styling */
+.ticket-container {
+  background: linear-gradient(145deg, #0e1628 0%, #131c33 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 158, 11, 0.08);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-header {
+  background: linear-gradient(90deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%);
+  border-bottom: 2px dashed rgba(245, 158, 11, 0.4);
+  position: relative;
+}
+
+/* Perforated ticket cutouts */
+.ticket-cutout-left,
+.ticket-cutout-right {
+  width: 24px;
+  height: 24px;
+  background-color: var(--bg-dark);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.ticket-cutout-left { left: -12px; }
+.ticket-cutout-right { right: -12px; }
+
+/* Fake Barcode Graphic */
+.barcode-strip {
+  background: repeating-linear-gradient(
+    90deg,
+    #94a3b8,
+    #94a3b8 2px,
+    transparent 2px,
+    transparent 5px,
+    #f59e0b 5px,
+    #f59e0b 8px,
+    transparent 8px,
+    transparent 11px
+  );
+  height: 28px;
+  opacity: 0.75;
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Responsive Utilities */
+@media (max-width: 640px) {
+  .ticket-header {
+    padding: 1rem !important;
+  }
+}

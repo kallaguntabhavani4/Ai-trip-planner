@@ -1,0 +1,21 @@
+# Logs & dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment secrets
+server/.env
+.env
+.env.local
+
+# Build output
+dist/
+build/
+
+# IDE / System
+.DS_Store
+Thumbs.db
+node.zip
+node-v20.18.0-win-x64/
+cloudflared.exe
