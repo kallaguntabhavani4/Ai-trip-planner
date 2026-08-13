@@ -251,9 +251,12 @@ app.get('*', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`================================================================`);
-  console.log(`🚀 AI Trip Planner Backend Server running on http://localhost:${PORT}`);
-  console.log(`📡 Endpoints: POST /api/trips/generate, POST /api/trips/chat, POST /api/trips/replan`);
-  console.log(`================================================================`);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`================================================================`);
+    console.log(`🚀 AI Trip Planner Backend Server running on http://localhost:${PORT}`);
+    console.log(`================================================================`);
+  });
+}
+
+export default app;
