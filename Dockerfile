@@ -16,6 +16,9 @@ COPY . .
 # Build React production bundle
 RUN npm run build
 
+# Copy built dist files to top level for ByteXL S3 static deployment
+RUN cp -r dist/* .
+
 # Expose server port 3000
 EXPOSE 3000
 ENV PORT=3000
